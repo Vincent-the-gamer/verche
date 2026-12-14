@@ -34,7 +34,8 @@
     "dep": "taze major -I",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "knip": "knip"
+    "knip": "knip",
+    "publish": "bun publish --registry https://registry.npmjs.org/"
   },
   "license": "MIT",
   "homepage": "https://github.com/Vincent-the-gamer/verche#readme",
