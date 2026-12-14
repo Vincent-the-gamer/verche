@@ -1,5 +1,5 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "ignore": ["taze.config.ts"],
-  "ignoreBinaries": ["brew", "kitty", "uv"]
+  "ignoreBinaries": ["brew", "bun", "kitty", "uv"]
 }

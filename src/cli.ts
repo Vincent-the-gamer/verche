@@ -5,6 +5,7 @@ import { logger, setSilent } from "./utils/logger";
 import { SupportedPlatforms, SupportedTools, Versions } from "./types";
 import {
   getNodeVersions,
+  getBunVersions,
   getRustVersions,
   getUvVersions,
   getGitVersions,
@@ -15,6 +16,8 @@ import {
   PlatformToolChecker,
 } from "./core";
 import { compareVersions } from "./utils/compare";
+import { setProxy } from "./utils/axios";
+import { detectSystemProxy, isSupportedProxyUrl, normalizeProxyUrl } from "./utils/proxy";
 
 const cli: CAC = cac("verche")
 
@@ -22,6 +25,7 @@ const { version } = pkgJson
 
 const generalTools: Partial<Record<SupportedTools, PlatformToolChecker>> = {
   [SupportedTools.Node]: getNodeVersions,
+  [SupportedTools.Bun]: getBunVersions,
   [SupportedTools.Rust]: getRustVersions,
   [SupportedTools.Git]: getGitVersions,
   [SupportedTools.UV]: getUvVersions,
@@ -137,7 +141,42 @@ async function checkAllTools(platform: SupportedPlatforms | null) {
 const platformOption = `--platform, -p <platform>`
 const platformOptionDescription = `check tools for a specific platform (${platformNames.join(", ")}). Defaults to the current platform.`
 
+async function configureProxy(option: string | boolean | undefined) {
+  if (option === undefined) {
+    return
+  }
+
+  if (typeof option === "string") {
+    const url = normalizeProxyUrl(option)
+
+    if (!url) {
+      logger.error(`Invalid proxy: ${option}`)
+      return
+    }
+
+    if (!isSupportedProxyUrl(url)) {
+      logger.error(`Unsupported proxy protocol: ${option}. Only http and https proxies are supported.`)
+      return
+    }
+
+    setProxy(url)
+    logger.info(`Using proxy: ${url}`)
+    return
+  }
+
+  const systemProxy = await detectSystemProxy()
+
+  if (!systemProxy) {
+    logger.warn("No system proxy detected, requests will be sent directly.")
+    return
+  }
+
+  setProxy(systemProxy.url)
+  logger.info(`Using system proxy (${systemProxy.source}): ${systemProxy.url}`)
+}
+
 cli.option("--silent", "only print errors, suppress the rest of the output.")
+cli.option("--proxy [url]", "send requests through a proxy. Without a URL, the system proxy is detected automatically.")
 
 cli.command("check", "check for versions.")
   .alias("chk")
@@ -145,6 +184,7 @@ cli.command("check", "check for versions.")
   .option(platformOption, platformOptionDescription)
   .action(async (options) => {
     setSilent(Boolean(options.silent))
+    await configureProxy(options.proxy)
 
     const { platform, valid } = parsePlatformOption(options.platform)
 

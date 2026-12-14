@@ -1,7 +1,7 @@
 import { exec } from "child_process";
 import { logger } from "../utils/logger";
 import { SupportedTools, Versions } from "../types";
-import axios from "axios";
+import axios from "../utils/axios";
 import { load } from "cheerio/slim";
 
 async function getCurrentGitVersion(): Promise<string> {

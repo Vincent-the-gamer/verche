@@ -17,11 +17,11 @@ So, why not to check them together?
 ## Usage
 
 > [!IMPORTANT]
-> Currently support: node, rust, git, uv, brew, kitty.
+> Currently support: node, bun, rust, git, uv, brew, kitty.
 >
 > Platform-specific tools: localsend (macOS / Windows).
 >
-> If you have connection issue, use proxy.
+> If you have connection issue, use proxy with `--proxy`.
 
 No need to install, run it with npx.
 
@@ -54,6 +54,12 @@ npx verche check -p windows
 
 # only print errors, suppress the rest of the output
 npx verche check --silent
+
+# use the system proxy (environment variables, macOS or Windows network settings)
+npx verche check --proxy
+
+# or pass a proxy explicitly
+npx verche check --proxy http://127.0.0.1:7890
 ```
 
 https://github.com/user-attachments/assets/72e30149-125e-4634-8e54-cdf79bb3bca4
@@ -67,11 +73,12 @@ npm i verche
 ```
 
 ```ts
-import { getGitVersions, getNodeVersions, getRustVersions, getKittyVersions, mac, windows, ... } from "verche";
+import { getGitVersions, getNodeVersions, getBunVersions, getRustVersions, getKittyVersions, mac, windows, ... } from "verche";
 
 // get value: { current: 'xxx', latest: 'xxx', latestLTS(if exists): 'xxx' }
 const gitVersions = await getGitVersions()
 const nodeVersions = await getNodeVersions()
+const bunVersions = await getBunVersions()
 const rustVersions = await getRustVersions()
 const kittyVersions = await getKittyVersions()
 ...

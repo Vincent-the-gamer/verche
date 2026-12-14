@@ -1,6 +1,6 @@
 {
   "name": "verche",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "type": "module",
   "description": "Quickly check versions of your toolchains.",
   "author": "Vincent-the-gamer",
@@ -29,7 +29,6 @@
     }
   },
   "scripts": {
-    "tsx": "tsx",
     "build": "tsdown",
     "test": "vitest",
     "dep": "taze major -I",
@@ -57,7 +56,6 @@
     "oxlint": "^1.94.0",
     "taze": "^21.3.0",
     "tsdown": "^0.23.7",
-    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.1"
   },

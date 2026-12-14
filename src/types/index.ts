@@ -6,6 +6,7 @@ export interface Versions {
 
 export enum SupportedTools {
   Node = 'node',
+  Bun = 'bun',
   Git = 'git',
   Rust = 'rust',
   UV = 'uv',
